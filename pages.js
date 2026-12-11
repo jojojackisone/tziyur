@@ -1,0 +1,188 @@
+'use strict';
+// Coloring pages: line art in an 800x600 box. Every area is a closed shape so the bucket fill stays inside.
+
+function star(cx, cy, r1, r2, n = 5, rot = -90) {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const r = i % 2 ? r2 : r1;
+    const a = (rot + i * 180 / n) * Math.PI / 180;
+    pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1));
+  }
+  return `<polygon points="${pts.join(' ')}"/>`;
+}
+
+function heart(cx, cy, s) {
+  return `<path d="M${cx} ${cy + 0.9 * s} C${cx - 1.4 * s} ${cy - 0.1 * s} ${cx - 0.9 * s} ${cy - 1.1 * s} ${cx} ${cy - 0.45 * s} C${cx + 0.9 * s} ${cy - 1.1 * s} ${cx + 1.4 * s} ${cy - 0.1 * s} ${cx} ${cy + 0.9 * s} Z"/>`;
+}
+
+function cloud(x, y, s = 1) {
+  return `<path d="M${x} ${y} a${30 * s} ${30 * s} 0 0 1 ${40 * s} ${-35 * s} a${40 * s} ${40 * s} 0 0 1 ${75 * s} ${-5 * s} a${30 * s} ${30 * s} 0 0 1 ${45 * s} ${40 * s} Z"/>`;
+}
+
+function flowerPage() {
+  const cx = 400, cy = 210, rc = 48;
+  const P = (r, deg) => {
+    const a = deg * Math.PI / 180;
+    return (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1);
+  };
+  let petals = '';
+  for (let k = 0; k < 6; k++) {
+    const a = -90 + k * 60;
+    petals += `<path d="M${P(rc, a - 26)} C${P(110, a - 40)} ${P(160, a - 18)} ${P(160, a)} C${P(160, a + 18)} ${P(110, a + 40)} ${P(rc, a + 26)}"/>`;
+  }
+  return `
+    <circle cx="${cx}" cy="${cy}" r="${rc}"/>
+    ${petals}
+    <path d="M388 366 L388 560 M412 366 L412 560"/>
+    <path d="M412 470 C460 420 520 425 545 440 C505 485 460 492 412 492"/>
+    <path d="M388 420 C340 372 280 380 255 392 C295 436 340 446 388 444"/>
+    <path d="M0 560 H800"/>
+    <circle cx="690" cy="90" r="45"/>
+    <path d="M690 25 V8 M690 155 V172 M625 90 H608 M755 90 H772 M644 44 L632 32 M736 44 L748 32 M644 136 L632 148 M736 136 L748 148"/>
+    ${cloud(60, 120, 1)}
+    ${heart(150, 470, 40)}
+    ${heart(650, 470, 40)}`;
+}
+
+const PAGES = [
+  {
+    id: 'house', name: 'בית',
+    svg: `
+      <path d="M0 520 H800"/>
+      <rect x="220" y="262" width="300" height="258"/>
+      <path d="M200 272 L370 130 L540 272 Z"/>
+      <path d="M470 212 V150 H505 V241"/>
+      <rect x="330" y="400" width="80" height="120"/>
+      <circle cx="395" cy="462" r="6" class="f"/>
+      <rect x="250" y="310" width="60" height="60"/><path d="M280 310 V370 M250 340 H310"/>
+      <rect x="430" y="310" width="60" height="60"/><path d="M460 310 V370 M430 340 H490"/>
+      <circle cx="370" cy="210" r="25"/>
+      <circle cx="680" cy="100" r="45"/>
+      <path d="M680 35 V15 M680 165 V185 M615 100 H595 M745 100 H765 M634 54 L620 40 M726 54 L740 40 M634 146 L620 160 M726 146 L740 160"/>
+      ${cloud(70, 120, 1)}
+      <circle cx="660" cy="340" r="70"/>
+      <path d="M640 520 V407 M680 520 V407"/>
+      <circle cx="635" cy="320" r="9"/><circle cx="680" cy="300" r="9"/><circle cx="670" cy="360" r="9"/>
+      <path d="M90 520 V470 M90 470 a18 18 0 1 1 0.1 0 Z M150 520 V480 M150 480 a15 15 0 1 1 0.1 0 Z"/>`
+  },
+  {
+    id: 'cat', name: 'חתול',
+    svg: `
+      <circle cx="400" cy="240" r="120"/>
+      <path d="M296 180 L300 80 L349 131"/>
+      <path d="M504 180 L500 80 L451 131"/>
+      <path d="M340 344 C250 420 260 560 400 560 C540 560 550 420 460 344"/>
+      <path d="M508 506 C620 540 680 400 620 330 C605 315 585 330 598 345 C640 400 600 470 518 453"/>
+      <ellipse cx="355" cy="220" rx="20" ry="26"/><circle cx="358" cy="226" r="9" class="f"/>
+      <ellipse cx="445" cy="220" rx="20" ry="26"/><circle cx="442" cy="226" r="9" class="f"/>
+      <path d="M388 262 H412 L400 278 Z"/>
+      <path d="M400 278 Q388 302 368 292 M400 278 Q412 302 432 292"/>
+      <path d="M335 270 L265 258 M335 282 L265 290 M465 270 L535 258 M465 282 L535 290"/>
+      <ellipse cx="350" cy="552" rx="38" ry="22"/>
+      <ellipse cx="450" cy="552" rx="38" ry="22"/>
+      <ellipse cx="400" cy="450" rx="55" ry="65"/>
+      ${star(110, 110, 50, 22)}
+      ${star(700, 120, 40, 18)}
+      ${heart(120, 450, 45)}`
+  },
+  {
+    id: 'fish', name: 'דג',
+    svg: `
+      <ellipse cx="360" cy="300" rx="190" ry="120"/>
+      <path d="M540 261 L690 170 L690 430 L540 339"/>
+      <path d="M330 182 C350 110 420 100 450 194"/>
+      <path d="M360 420 C380 470 430 470 450 406"/>
+      <circle cx="250" cy="270" r="24"/><circle cx="246" cy="270" r="10" class="f"/>
+      <path d="M180 325 Q195 338 212 326"/>
+      <path d="M300 186 Q350 300 300 414"/>
+      <path d="M400 183 Q445 300 400 417"/>
+      <path d="M480 207 Q515 300 480 393"/>
+      <circle cx="130" cy="160" r="16"/><circle cx="95" cy="95" r="24"/><circle cx="145" cy="40" r="13"/>
+      <path d="M40 600 C10 520 80 480 50 400 C110 470 60 520 100 600 Z"/>
+      <path d="M700 600 C670 530 740 490 720 420 C780 480 730 530 760 600 Z"/>
+      <path d="M200 600 C210 560 260 560 280 600"/>
+      ${star(620, 560, 34, 14)}`
+  },
+  { id: 'flower', name: 'פרח', svg: flowerPage() },
+  {
+    id: 'car', name: 'מכונית',
+    svg: `
+      <path d="M120 420 L120 340 Q120 320 140 318 L250 310 L310 230 Q320 220 340 220 L520 220 Q540 220 552 232 L620 310 L690 320 Q710 325 710 345 L710 420 L660 420 A60 60 0 0 0 540 420 L290 420 A60 60 0 0 0 170 420 Z"/>
+      <path d="M270 310 L320 245 L410 245 L410 310 Z"/>
+      <path d="M430 245 L520 245 Q530 245 538 255 L585 310 L430 310 Z"/>
+      <path d="M420 220 V420"/>
+      <path d="M440 345 H470 M370 345 H400"/>
+      <ellipse cx="690" cy="355" rx="11" ry="16"/>
+      <rect x="128" y="340" width="16" height="26"/>
+      <circle cx="230" cy="420" r="50"/><circle cx="230" cy="420" r="18"/>
+      <circle cx="600" cy="420" r="50"/><circle cx="600" cy="420" r="18"/>
+      <path d="M0 470 H800"/>
+      <path d="M60 530 H160 M260 530 H360 M460 530 H560 M660 530 H760"/>
+      ${cloud(80, 120, 1)}
+      ${cloud(520, 100, 0.9)}
+      <circle cx="420" cy="80" r="38"/>`
+  },
+  {
+    id: 'butterfly', name: 'פרפר',
+    svg: `
+      <ellipse cx="400" cy="300" rx="18" ry="120"/>
+      <circle cx="400" cy="160" r="22"/>
+      <path d="M392 140 Q370 90 340 70 M408 140 Q430 90 460 70"/>
+      <circle cx="336" cy="66" r="10"/><circle cx="464" cy="66" r="10"/>
+      <path d="M415 230 C480 100 680 80 650 220 C630 290 500 300 418 300"/>
+      <path d="M418 305 C520 300 640 360 580 450 C530 520 440 450 415 370"/>
+      <path d="M385 230 C320 100 120 80 150 220 C170 290 300 300 382 300"/>
+      <path d="M382 305 C280 300 160 360 220 450 C270 520 360 450 385 370"/>
+      <circle cx="555" cy="195" r="32"/><circle cx="245" cy="195" r="32"/>
+      <circle cx="530" cy="400" r="24"/><circle cx="270" cy="400" r="24"/>
+      <circle cx="610" cy="150" r="12"/><circle cx="190" cy="150" r="12"/>
+      <path d="M0 560 H800"/>
+      <path d="M80 560 C60 520 100 500 100 470 C120 500 140 520 120 560"/>
+      <path d="M680 560 C660 520 700 500 700 470 C720 500 740 520 720 560"/>
+      ${star(90, 60, 30, 12)}
+      ${star(720, 60, 30, 12)}`
+  },
+  {
+    id: 'rocket', name: 'טיל',
+    svg: `
+      <path d="M400 80 C470 140 480 250 470 430 L330 430 C320 250 330 140 400 80 Z"/>
+      <circle cx="400" cy="230" r="42"/><circle cx="400" cy="230" r="26"/>
+      <path d="M327 308 L250 420 L250 480 L330 430"/>
+      <path d="M473 308 L550 420 L550 480 L470 430"/>
+      <path d="M329 375 H471"/>
+      <path d="M350 430 L340 470 L460 470 L450 430"/>
+      <path d="M352 470 Q360 540 380 520 Q400 590 420 520 Q440 540 448 470"/>
+      ${star(120, 110, 45, 20)}
+      ${star(680, 420, 40, 17)}
+      ${star(140, 470, 30, 13)}
+      ${star(620, 70, 26, 11)}
+      <circle cx="660" cy="220" r="60"/>
+      <path d="M596 236 C540 270 600 280 724 204 C780 168 740 160 722 178"/>
+      <path d="M596 236 C580 245 575 255 600 250"/>`
+  },
+  {
+    id: 'icecream', name: 'גלידה',
+    svg: `
+      <defs><clipPath id="cone"><path d="M310 300 L400 560 L490 300 Z"/></clipPath></defs>
+      <path d="M325 300 L310 300 L400 560 L490 300 L475 300"/>
+      <g clip-path="url(#cone)" stroke-width="5">
+        <path d="M250 330 L520 600 M250 400 L450 600 M300 300 L520 520 M370 300 L520 450 M440 300 L520 380"/>
+        <path d="M550 330 L280 600 M550 400 L350 600 M500 300 L280 520 M430 300 L280 450 M360 300 L280 380"/>
+      </g>
+      <circle cx="400" cy="250" r="90"/>
+      <circle cx="400" cy="140" r="22"/>
+      <path d="M400 118 Q410 90 432 80"/>
+      <path d="M350 215 l12 -8 M420 200 l14 6 M380 260 l-6 13 M440 255 l12 8 M345 280 l12 -4 M465 220 l4 -14"/>
+      ${heart(130, 140, 55)}
+      ${heart(670, 140, 55)}
+      ${star(130, 440, 50, 22)}
+      ${star(670, 440, 50, 22)}`
+  },
+];
+
+function pageSvg(page, w, h) {
+  const size = w && h ? `width="${w}" height="${h}"` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="-30 -30 860 660" preserveAspectRatio="xMidYMid meet">` +
+    `<style>.f{fill:#111}</style>` +
+    `<g fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${page.svg}</g></svg>`;
+}

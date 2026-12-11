@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>צבעוני</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ffb74d">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+<section id="home" class="screen active">
+  <h1 class="logo"><span>צ</span><span>ב</span><span>ע</span><span>ו</span><span>נ</span><span>י</span></h1>
+  <div class="home-buttons">
+    <button class="big-btn b1" data-go="free"><span class="emo">🖍️</span><span>ציור חופשי</span></button>
+    <button class="big-btn b2" data-go="pages"><span class="emo">🦋</span><span>דפי צביעה</span></button>
+    <button class="big-btn b3" data-go="gallery"><span class="emo">🖼️</span><span>הציורים שלי</span></button>
+  </div>
+</section>
+
+<section id="pages" class="screen">
+  <header class="bar"><button class="round-btn" data-go="home">🏠</button><h2>בוחרים ציור לצביעה</h2></header>
+  <div id="pageGrid" class="grid"></div>
+</section>
+
+<section id="gallery" class="screen">
+  <header class="bar"><button class="round-btn" data-go="home">🏠</button><h2>הציורים שלי</h2></header>
+  <div id="galleryGrid" class="grid"></div>
+  <div id="galleryEmpty" class="empty">עוד אין ציורים שמורים.<br>מציירים ולוחצים על 💾</div>
+</section>
+
+<section id="editor" class="screen">
+  <div class="tools" id="tools">
+    <button class="tool" data-act="home"><span>🏠</span><small>בית</small></button>
+    <button class="tool sel" data-tool="brush"><span>🖌️</span><small>מכחול</small></button>
+    <button class="tool" data-tool="rainbow"><span>🌈</span><small>קשת</small></button>
+    <button class="tool" data-tool="bucket"><span>🪣</span><small>מילוי</small></button>
+    <button class="tool" data-tool="eraser"><span>🧽</span><small>מחק</small></button>
+    <button class="tool" data-tool="sticker" id="stickerBtn"><span id="stickerIcon">⭐</span><small>מדבקות</small></button>
+    <button class="tool" data-act="undo"><span>↩️</span><small>בטל</small></button>
+    <button class="tool" data-act="clear"><span>🗑️</span><small>נקה</small></button>
+    <button class="tool save" data-act="save"><span>💾</span><small>שמור</small></button>
+  </div>
+  <div id="stage">
+    <canvas id="paint"></canvas>
+    <canvas id="lines"></canvas>
+  </div>
+  <div class="palette">
+    <div class="sizes" id="sizes"></div>
+    <div class="colors" id="colors"></div>
+  </div>
+  <div id="stickerPanel" class="panel hidden"><div id="stickerGrid"></div></div>
+</section>
+
+<div id="dialog" class="dialog hidden">
+  <div class="dialog-box">
+    <div id="dialogMsg"></div>
+    <div id="dialogBtns"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="pages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
