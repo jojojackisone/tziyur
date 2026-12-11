@@ -1,5 +1,5 @@
 // Offline support: keep every file of the app in a cache and serve from it first.
-const CACHE = 'tziyur-v1';
+const CACHE = 'tziyur-v2';
 const FILES = ['./', './index.html', './style.css', './app.js', './pages.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {

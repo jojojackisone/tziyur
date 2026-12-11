@@ -44,7 +44,90 @@ function flowerPage() {
     ${heart(650, 470, 40)}`;
 }
 
+
+function magen(cx, cy, r) {
+  const pt = (deg) => { const a = deg * Math.PI / 180; return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1); };
+  return `<polygon points="${pt(-90)} ${pt(30)} ${pt(150)}"/><polygon points="${pt(90)} ${pt(210)} ${pt(330)}"/>`;
+}
+
+function flame(cx, bottom, s = 1) {
+  return `<path d="M${cx} ${bottom} C${cx - 14 * s} ${bottom - 12 * s} ${cx - 12 * s} ${bottom - 34 * s} ${cx} ${bottom - 52 * s} C${cx + 12 * s} ${bottom - 34 * s} ${cx + 14 * s} ${bottom - 12 * s} ${cx} ${bottom} Z"/>`;
+}
+
+function menorahPage() {
+  let candles = '';
+  [140, 195, 250, 305, 495, 550, 605, 660].forEach((x) => {
+    candles += `<rect x="${x - 15}" y="210" width="30" height="90"/>` + flame(x, 200);
+  });
+  candles += `<rect x="385" y="150" width="30" height="150"/>` + flame(400, 140, 1.2);
+  return `
+    <rect x="110" y="300" width="580" height="30" rx="8"/>
+    <path d="M385 330 V520 M415 330 V520"/>
+    <path d="M220 330 Q220 445 385 450 M580 330 Q580 445 415 450"/>
+    <path d="M300 330 Q300 395 385 400 M500 330 Q500 395 415 400"/>
+    <path d="M300 560 L500 560 L470 520 L330 520 Z"/>
+    ${candles}
+    <path d="M0 560 H800"/>
+    ${star(60, 80, 34, 14)}${star(740, 80, 34, 14)}${star(70, 440, 26, 11)}${star(730, 440, 26, 11)}`;
+}
+
+function sufganiyaPage() {
+  let sugar = '';
+  [[250, 350], [300, 395], [520, 360], [560, 400], [420, 405], [350, 370], [480, 395], [210, 395], [600, 365]].forEach(([x, y]) => {
+    sugar += `<path d="M${x - 8} ${y + 4} L${x + 8} ${y - 4}"/>`;
+  });
+  return `
+    <ellipse cx="400" cy="505" rx="330" ry="48"/>
+    <ellipse cx="400" cy="505" rx="250" ry="30"/>
+    <path d="M150 380 C150 250 650 250 650 380 C650 470 150 470 150 380 Z"/>
+    <path d="M330 315 C350 283 450 283 470 315 C462 340 445 325 437 350 C428 372 410 338 398 358 C386 330 370 352 356 335 C346 322 334 335 330 315 Z"/>
+    ${sugar}
+    ${heart(110, 140, 50)}${heart(690, 140, 50)}
+    ${star(400, 90, 50, 22)}`;
+}
+
+function dreidelPage() {
+  return `
+    <rect x="378" y="80" width="44" height="90" rx="10"/>
+    <path d="M270 170 L530 170 L530 380 L400 530 L270 380 Z"/>
+    <path d="M530 170 L585 198 L585 388 L400 530"/>
+    <path d="M396 245 H420 V345 H360" stroke-width="16"/>
+    ${star(120, 120, 50, 22)}${star(680, 90, 40, 17)}
+    <circle cx="140" cy="450" r="55"/><circle cx="140" cy="450" r="38"/>
+    <circle cx="670" cy="470" r="50"/><circle cx="670" cy="470" r="34"/>
+    <path d="M0 560 H800"/>`;
+}
+
+function oilJugPage() {
+  return `
+    <rect x="340" y="150" width="120" height="24" rx="8"/>
+    <rect x="358" y="174" width="84" height="76"/>
+    <path d="M330 250 C230 300 230 500 330 540 L470 540 C570 500 570 300 470 250 Z"/>
+    <ellipse cx="400" cy="405" rx="105" ry="85"/>
+    ${magen(400, 408, 62)}
+    <path d="M400 60 C385 85 378 100 378 112 A22 22 0 0 0 422 112 C422 100 415 85 400 60 Z"/>
+    <path d="M330 80 L305 60 M470 80 L495 60 M320 120 H290 M480 120 H510"/>
+    <path d="M0 560 H800"/>
+    ${star(110, 130, 48, 20)}${star(690, 130, 48, 20)}${star(120, 440, 34, 14)}${star(680, 440, 34, 14)}`;
+}
+
+function geltPage() {
+  const coin = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r * 0.72}"/>` + magen(x, y + 2, r * 0.5);
+  return `
+    <path d="M300 300 C190 350 200 545 400 545 C600 545 610 350 500 300 Z"/>
+    <path d="M345 300 L318 218 Q400 250 482 218 L455 300"/>
+    <path d="M330 300 H470" stroke-width="14"/>
+    ${magen(400, 435, 62)}
+    ${coin(140, 470, 62)}${coin(660, 470, 62)}${coin(140, 300, 48)}${coin(660, 300, 48)}${coin(400, 110, 55)}
+    <path d="M0 560 H800"/>`;
+}
+
 const PAGES = [
+  { id: 'menorah', name: 'חנוכייה', svg: menorahPage() },
+  { id: 'dreidel', name: 'סביבון', svg: dreidelPage() },
+  { id: 'sufganiya', name: 'סופגנייה', svg: sufganiyaPage() },
+  { id: 'oiljug', name: 'פך השמן', svg: oilJugPage() },
+  { id: 'gelt', name: 'דמי חנוכה', svg: geltPage() },
   {
     id: 'house', name: 'בית',
     svg: `
