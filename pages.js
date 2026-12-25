@@ -566,6 +566,14 @@ const PAGES = [
   },
 ];
 
+// Categories for the coloring-page list. Every page id belongs to one category.
+const CATEGORIES = [
+  { id: 'hanukkah', name: 'חנוכה', icon: '🕎', pages: ['menorah', 'dreidel', 'sufganiya', 'oiljug', 'gelt'] },
+  { id: 'animals', name: 'חיות', icon: '🐶', pages: ['dog', 'cat', 'elephant', 'lion', 'giraffe', 'monkey', 'dino', 'rabbit', 'turtle', 'fish', 'butterfly'] },
+  { id: 'vehicles', name: 'תחבורה', icon: '🚌', pages: ['bus', 'car', 'truck', 'train', 'airplane', 'helicopter', 'boat', 'rocket'] },
+  { id: 'more', name: 'עוד', icon: '✨', pages: ['house', 'flower', 'icecream'] },
+];
+
 function pageSvg(page, w, h) {
   const size = w && h ? `width="${w}" height="${h}"` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="-30 -30 860 660" preserveAspectRatio="xMidYMid meet">` +

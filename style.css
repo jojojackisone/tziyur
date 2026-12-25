@@ -49,6 +49,13 @@ button:active { transform: scale(0.93); }
 .empty { display: none; text-align: center; font-size: 30px; color: #6d4c41; margin-top: 8vh; line-height: 1.8; }
 .empty.show { display: block; }
 
+.tabs { display: flex; gap: 14px; padding: 0 24px 12px; overflow-x: auto; flex: none; }
+.tab { flex: none; height: 66px; padding: 0 26px; border-radius: 33px; background: #fff; font-size: 26px; font-weight: 700; color: #6d4c41; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 0 rgba(0,0,0,0.12); }
+.tab span { font-size: 32px; }
+.tab.sel { background: #ffca28; box-shadow: 0 0 0 4px #ff6f00 inset, 0 4px 0 rgba(0,0,0,0.12); }
+.cat-title { grid-column: 1 / -1; margin: 14px 4px 0; font-size: 30px; color: #6d4c41; }
+.cat-title:first-child { margin-top: 0; }
+
 /* ---------- Editor ---------- */
 #editor { flex-direction: row; background: #fdf6e3; }
 .tools { width: 104px; flex: none; display: flex; flex-direction: column; gap: 1.2vh; padding: 1.2vh 10px; overflow-y: auto; background: #ffe7a8; }

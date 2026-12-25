@@ -113,14 +113,43 @@ function toast(msg) {
 }
 
 /* ---------------- Coloring-page list ---------------- */
+let pageCat = localStorage.getItem('tziyur-cat') || 'all';
 function renderPages() {
+  const tabs = $('#catTabs');
+  tabs.innerHTML = '';
+  [{ id: 'all', name: 'הכל', icon: '🎨' }, ...CATEGORIES].forEach((c) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (c.id === pageCat ? ' sel' : '');
+    b.innerHTML = `<span>${c.icon}</span>${c.name}`;
+    b.onclick = () => {
+      sfx.tap(); pageCat = c.id;
+      try { localStorage.setItem('tziyur-cat', c.id); } catch (e) { /* ignore */ }
+      renderPages();
+    };
+    tabs.appendChild(b);
+  });
   const grid = $('#pageGrid');
-  PAGES.forEach((p) => {
-    const c = document.createElement('button');
-    c.className = 'card';
-    c.innerHTML = pageSvg(p) + `<div>${p.name}</div>`;
-    c.onclick = () => { sfx.tap(); openEditor({ pageId: p.id }); };
-    grid.appendChild(c);
+  grid.innerHTML = '';
+  grid.scrollTop = 0;
+  const byId = Object.fromEntries(PAGES.map((p) => [p.id, p]));
+  const listed = new Set(CATEGORIES.flatMap((c) => c.pages));
+  const groups = CATEGORIES.map((c) => ({ ...c, items: c.pages.map((id) => byId[id]).filter(Boolean) }));
+  const extra = PAGES.filter((p) => !listed.has(p.id)); // a page missing from CATEGORIES still shows under "עוד"
+  if (extra.length) groups[groups.length - 1].items.push(...extra);
+  const shown = pageCat === 'all' ? groups : groups.filter((g) => g.id === pageCat);
+  shown.forEach((g) => {
+    if (pageCat === 'all') {
+      const h = document.createElement('h3');
+      h.className = 'cat-title'; h.textContent = `${g.icon} ${g.name}`;
+      grid.appendChild(h);
+    }
+    g.items.forEach((p) => {
+      const c = document.createElement('button');
+      c.className = 'card';
+      c.innerHTML = pageSvg(p) + `<div>${p.name}</div>`;
+      c.onclick = () => { sfx.tap(); openEditor({ pageId: p.id }); };
+      grid.appendChild(c);
+    });
   });
 }
 
