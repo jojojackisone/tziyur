@@ -411,7 +411,119 @@ function dinoPage() {
     ${cloud(300, 110, 0.9)}`;
 }
 
+function princessPage() {
+  // ruffle along the bottom of the gown, from the left side of the skirt to the right side
+  let ruffle = 'M243 511';
+  const n = 6, x0 = 243, x1 = 557, w = (x1 - x0) / n;
+  for (let i = 0; i < n; i++) ruffle += ` Q${(x0 + w * i + w / 2).toFixed(1)} 488 ${(x0 + w * (i + 1)).toFixed(1)} 511`;
+  return `
+    <path d="M348 169 C330 210 330 250 352 262 C362 240 362 210 365 192"/>
+    <path d="M452 169 C470 210 470 250 448 262 C438 240 438 210 435 192"/>
+    <circle cx="400" cy="150" r="55"/>
+    <path d="M348 131 C370 150 390 120 400 135 C410 120 430 150 452 131"/>
+    <path d="M377 100 L370 50 L388 72 L400 42 L412 72 L430 50 L423 100"/>
+    <circle cx="400" cy="82" r="6"/>
+    <circle cx="382" cy="160" r="6" class="f"/><circle cx="418" cy="160" r="6" class="f"/>
+    <path d="M385 182 Q400 195 415 182"/>
+    <circle cx="368" cy="178" r="8"/><circle cx="432" cy="178" r="8"/>
+    <path d="M390 204 V235 M410 204 V235"/>
+    <path d="M360 235 H440 L425 320 H375 Z"/>
+    <path d="M362 248 C325 270 315 310 330 335 C340 345 352 335 345 322 C338 305 345 290 367 277"/>
+    <path d="M438 248 C475 270 485 310 470 335 C460 345 448 335 455 322 C462 305 455 290 433 277"/>
+    <path d="M375 320 C340 400 250 480 230 540 H570 C550 480 460 400 425 320"/>
+    <path d="${ruffle}"/>
+    ${heart(400, 420, 24)}${star(320, 455, 20, 9)}${star(480, 455, 20, 9)}
+    <path d="M0 540 H800"/>
+    ${heart(110, 120, 45)}${heart(690, 120, 45)}${star(120, 400, 40, 17)}${star(680, 400, 40, 17)}`;
+}
+
+function castlePage() {
+  let top = 'M220 280';
+  for (let x = 220; x < 580; x += 30) {
+    if (x >= 340 && x < 460) { top += ` H${x + 30}`; continue; }
+    top += (Math.round((x - 220) / 30) % 2 === 0) ? ` V258 H${x + 30} V280` : ` H${x + 30}`;
+  }
+  return `
+    <path d="${top} V540 H220 Z"/>
+    <rect x="140" y="200" width="80" height="340"/>
+    <rect x="580" y="200" width="80" height="340"/>
+    <path d="M130 200 L180 110 L230 200 Z M570 200 L620 110 L670 200 Z"/>
+    <rect x="340" y="170" width="120" height="110"/>
+    <path d="M330 170 L400 80 L470 170 Z"/>
+    <path d="M180 110 V70 M620 110 V70 M400 80 V40"/>
+    <path d="M180 70 L215 80 L180 90 Z M620 70 L655 80 L620 90 Z M400 40 L435 50 L400 60 Z"/>
+    <path d="M360 540 V460 A40 40 0 0 1 440 460 V540"/>
+    <path d="M400 420 V540"/>
+    <path d="M165 330 V300 A15 15 0 0 1 195 300 V330 Z M605 330 V300 A15 15 0 0 1 635 300 V330 Z"/>
+    <path d="M165 430 V400 A15 15 0 0 1 195 400 V430 Z M605 430 V400 A15 15 0 0 1 635 400 V430 Z"/>
+    <circle cx="400" cy="225" r="24"/>
+    <path d="M265 390 V355 A20 20 0 0 1 305 355 V390 Z M495 390 V355 A20 20 0 0 1 535 355 V390 Z"/>
+    <path d="M0 540 H800"/>
+    ${cloud(40, 100, 0.8)}${cloud(650, 70, 0.8)}
+    ${heart(270, 120, 30)}${heart(530, 120, 30)}`;
+}
+
+function crownPage() {
+  return `
+    <path d="M220 420 L180 205 L300 300 L400 155 L500 300 L620 205 L580 420 Z"/>
+    <rect x="220" y="420" width="360" height="60"/>
+    <circle cx="180" cy="190" r="16"/><circle cx="400" cy="137" r="19"/><circle cx="620" cy="190" r="16"/>
+    <ellipse cx="300" cy="450" rx="20" ry="14"/>
+    <path d="M400 432 L420 450 L400 468 L380 450 Z"/>
+    <ellipse cx="500" cy="450" rx="20" ry="14"/>
+    ${heart(400, 340, 42)}
+    <circle cx="290" cy="370" r="14"/><circle cx="510" cy="370" r="14"/>
+    <ellipse cx="400" cy="532" rx="270" ry="36"/>
+    ${star(100, 120, 45, 19)}${star(700, 120, 45, 19)}${star(90, 400, 32, 13)}${star(710, 400, 32, 13)}
+    ${heart(220, 80, 28)}${heart(580, 80, 28)}`;
+}
+
+function heroPage(girl) {
+  const torsoBottom = girl ? 340 : 360;
+  const tx = (y) => (335 + 15 * (y - 210) / 150);
+  const hair = girl
+    ? `<path d="M352 112 C330 140 325 200 338 230 C345 210 345 180 347 155"/><path d="M448 112 C470 140 475 200 462 230 C455 210 455 180 453 155"/>
+       <path d="M352 112 C370 85 430 85 448 112"/>`
+    : `<path d="M352 112 L360 75 L380 92 L395 68 L410 90 L430 70 L440 95 L448 112"/>`;
+  const emblem = girl
+    ? `<circle cx="400" cy="272" r="38"/>${star(400, 275, 28, 12)}`
+    : `<circle cx="400" cy="272" r="38"/><path d="M410 242 L385 277 H402 L390 304 L418 264 H400 Z"/>`;
+  const lower = girl
+    ? `<path d="M348 340 L328 400 H472 L452 340"/>
+       <path d="M352 400 V525 H395 V410 H405 V525 H448 V400"/>
+       <path d="M352 470 H395 M405 470 H448"/>`
+    : `<path d="M${tx(340).toFixed(1)} 340 H${(800 - tx(340)).toFixed(1)}"/><rect x="388" y="342" width="24" height="15"/>
+       <path d="M350 360 V525 H395 V385 H405 V525 H450 V360"/>
+       <path d="M350 470 H395 M405 470 H450"/>`;
+  return `
+    <path d="M335 210 C290 260 250 400 230 500 L310 470 L318 361"/>
+    <path d="M465 210 C510 260 550 400 570 500 L490 470 L482 361"/>
+    <path d="M335 210 H465 L${(800 - tx(torsoBottom)).toFixed(1)} ${torsoBottom} H${tx(torsoBottom).toFixed(1)} Z"/>
+    <path d="M335 210 C315 250 305 300 302 345 A16 16 0 0 0 334 347 C334 310 337 280 340 255"/>
+    <path d="M465 210 C485 250 495 300 498 345 A16 16 0 0 1 466 347 C466 310 463 280 460 255"/>
+    ${lower}
+    ${emblem}
+    <path d="M390 195 V210 M410 195 V210"/>
+    <circle cx="400" cy="140" r="55"/>
+    ${hair}
+    <path d="M346 130 C380 118 420 118 454 130 L453 154 C420 165 380 165 347 154 Z"/>
+    <ellipse cx="378" cy="142" rx="13" ry="8"/><ellipse cx="422" cy="142" rx="13" ry="8"/>
+    <circle cx="378" cy="142" r="4" class="f"/><circle cx="422" cy="142" r="4" class="f"/>
+    <path d="M385 175 Q400 187 415 175"/>
+    <rect x="20" y="330" width="80" height="195"/><rect x="110" y="270" width="90" height="255"/>
+    <rect x="610" y="300" width="80" height="225"/><rect x="700" y="360" width="80" height="165"/>
+    <path d="M40 360 h15 M65 360 h15 M40 400 h15 M65 400 h15 M40 440 h15 M65 440 h15 M130 300 h20 M160 300 h20 M130 350 h20 M160 350 h20 M130 400 h20 M160 400 h20 M130 450 h20 M160 450 h20"/>
+    <path d="M630 330 h15 M655 330 h15 M630 380 h15 M655 380 h15 M630 430 h15 M655 430 h15 M720 390 h15 M745 390 h15 M720 440 h15 M745 440 h15"/>
+    <path d="M0 525 H800"/>
+    ${star(130, 110, 60, 34, 8)}${star(680, 120, 40, 17)}`;
+}
+
 const PAGES = [
+  { id: 'princess', name: 'נסיכה', svg: princessPage() },
+  { id: 'castle', name: 'טירה', svg: castlePage() },
+  { id: 'crown', name: 'כתר', svg: crownPage() },
+  { id: 'hero', name: 'גיבור על', svg: heroPage(false) },
+  { id: 'heroine', name: 'גיבורת על', svg: heroPage(true) },
   { id: 'menorah', name: 'חנוכייה', svg: menorahPage() },
   { id: 'dreidel', name: 'סביבון', svg: dreidelPage() },
   { id: 'sufganiya', name: 'סופגנייה', svg: sufganiyaPage() },
@@ -569,6 +681,8 @@ const PAGES = [
 // Categories for the coloring-page list. Every page id belongs to one category.
 const CATEGORIES = [
   { id: 'hanukkah', name: 'חנוכה', icon: '🕎', pages: ['menorah', 'dreidel', 'sufganiya', 'oiljug', 'gelt'] },
+  { id: 'princess', name: 'נסיכות', icon: '👑', pages: ['princess', 'castle', 'crown'] },
+  { id: 'heroes', name: 'גיבורי על', icon: '🦸', pages: ['hero', 'heroine'] },
   { id: 'animals', name: 'חיות', icon: '🐶', pages: ['dog', 'cat', 'elephant', 'lion', 'giraffe', 'monkey', 'dino', 'rabbit', 'turtle', 'fish', 'butterfly'] },
   { id: 'vehicles', name: 'תחבורה', icon: '🚌', pages: ['bus', 'car', 'truck', 'train', 'airplane', 'helicopter', 'boat', 'rocket'] },
   { id: 'more', name: 'עוד', icon: '✨', pages: ['house', 'flower', 'icecream'] },
