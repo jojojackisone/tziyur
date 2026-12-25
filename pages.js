@@ -122,6 +122,116 @@ function geltPage() {
     <path d="M0 560 H800"/>`;
 }
 
+function wheel(x, y, r) {
+  return `<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${Math.round(r * 0.36)}"/>`;
+}
+
+function busPage() {
+  return `
+    <path d="M120 170 H680 Q710 170 710 200 V440 H660 A60 60 0 0 0 540 440 H260 A60 60 0 0 0 140 440 H90 V200 Q90 170 120 170 Z"/>
+    <rect x="110" y="200" width="85" height="90" rx="10"/>
+    <rect x="215" y="200" width="85" height="90" rx="10"/>
+    <rect x="320" y="200" width="85" height="90" rx="10"/>
+    <rect x="425" y="200" width="80" height="240"/>
+    <path d="M465 200 V440"/>
+    <rect x="433" y="215" width="24" height="90" rx="6"/><rect x="473" y="215" width="24" height="90" rx="6"/>
+    <rect x="525" y="200" width="55" height="90" rx="10"/>
+    <path d="M600 195 H690 Q698 195 698 205 V320 H600 Z"/>
+    <path d="M90 330 H425 M90 360 H425 M505 330 H710 M505 360 H710"/>
+    <circle cx="688" cy="400" r="13"/>
+    ${wheel(200, 440, 50)}${wheel(600, 440, 50)}
+    <path d="M0 490 H800"/>
+    <path d="M30 490 V250"/><circle cx="30" cy="222" r="28"/>
+    ${cloud(150, 110, 1)}
+    <circle cx="560" cy="85" r="40"/>
+    <path d="M560 30 V15 M560 140 V155 M505 85 H490 M615 85 H630"/>`;
+}
+
+function truckPage() {
+  return `
+    <rect x="80" y="170" width="420" height="240" rx="8"/>
+    <path d="M500 250 H620 L690 320 V410 H500"/>
+    <path d="M520 270 H610 L655 318 H520 Z"/>
+    <path d="M530 350 H565"/>
+    <rect x="676" y="345" width="14" height="25"/>
+    <path d="M80 410 H690 V440 H645 A45 45 0 0 0 555 440 H345 A45 45 0 0 0 255 440 H205 A45 45 0 0 0 115 440 H80 Z"/>
+    ${wheel(600, 440, 38)}${wheel(300, 440, 38)}${wheel(160, 440, 38)}
+    ${heart(290, 290, 60)}
+    ${star(150, 230, 30, 13)}${star(430, 230, 30, 13)}
+    <path d="M0 478 H800"/>
+    ${cloud(560, 120, 1)}
+    <circle cx="140" cy="80" r="38"/>`;
+}
+
+function trainPage() {
+  return `
+    <rect x="455" y="140" width="180" height="24" rx="6"/>
+    <rect x="470" y="164" width="150" height="196"/>
+    <rect x="500" y="190" width="90" height="70" rx="8"/>
+    <rect x="620" y="230" width="130" height="130"/>
+    <path d="M680 230 V175 L662 150 H738 L720 175 V230"/>
+    <circle cx="700" cy="105" r="22"/><circle cx="650" cy="70" r="30"/><circle cx="580" cy="45" r="22"/>
+    <rect x="455" y="360" width="310" height="30"/>
+    <rect x="60" y="220" width="330" height="140" rx="8"/>
+    <rect x="90" y="245" width="70" height="60" rx="8"/><rect x="190" y="245" width="70" height="60" rx="8"/><rect x="290" y="245" width="70" height="60" rx="8"/>
+    <rect x="50" y="360" width="350" height="30"/>
+    <rect x="400" y="368" width="55" height="14"/>
+    ${wheel(530, 430, 40)}${wheel(690, 430, 40)}${wheel(130, 430, 40)}${wheel(320, 430, 40)}
+    <path d="M0 470 H800"/>
+    <path d="M20 470 V495 M100 470 V495 M180 470 V495 M260 470 V495 M340 470 V495 M420 470 V495 M500 470 V495 M580 470 V495 M660 470 V495 M740 470 V495"/>
+    <path d="M0 495 H800"/>
+    ${cloud(90, 110, 1)}`;
+}
+
+function airplanePage() {
+  let windows = '';
+  for (let x = 260; x <= 530; x += 45) windows += `<circle cx="${x}" cy="285" r="13"/>`;
+  return `
+    <path d="M120 300 C120 260 160 250 200 250 H600 C680 250 720 280 740 300 C720 320 680 340 600 340 H200 C160 340 120 330 120 300 Z"/>
+    <path d="M165 252 L120 150 H185 L250 250"/>
+    <path d="M400 250 L340 150 H395 L480 250"/>
+    <path d="M380 340 L300 455 H370 L480 340"/>
+    <path d="M640 266 Q690 270 718 290 H640 Z"/>
+    ${windows}
+    <path d="M200 315 H600"/>
+    ${cloud(560, 160, 1.1)}${cloud(80, 470, 1)}${cloud(560, 500, 0.9)}
+    <circle cx="70" cy="70" r="40"/>`;
+}
+
+function helicopterPage() {
+  return `
+    <ellipse cx="380" cy="330" rx="140" ry="90"/>
+    <path d="M440 270 C500 270 515 320 512 345 H440 Z"/>
+    <rect x="300" y="285" width="60" height="45" rx="10"/>
+    <path d="M248 300 H100 V330 H240"/>
+    <path d="M100 300 L70 245 H110 L135 300"/>
+    <circle cx="85" cy="330" r="30"/><path d="M85 300 V360 M55 330 H115"/>
+    <rect x="365" y="215" width="30" height="25"/>
+    <rect x="150" y="200" width="460" height="16" rx="8"/>
+    <path d="M330 414 V468 M440 411 V468"/>
+    <path d="M270 468 H540 Q565 468 565 448"/>
+    ${cloud(560, 120, 1)}${cloud(60, 480, 0.9)}
+    <circle cx="700" cy="420" r="40"/>`;
+}
+
+function boatPage() {
+  return `
+    <path d="M120 380 H680 L620 470 H180 Z"/>
+    <path d="M140 410 H660"/>
+    <rect x="300" y="290" width="200" height="90" rx="8"/>
+    <circle cx="350" cy="335" r="20"/><circle cx="450" cy="335" r="20"/>
+    <rect x="420" y="225" width="40" height="65"/>
+    <circle cx="455" cy="190" r="16"/><circle cx="485" cy="160" r="22"/>
+    <path d="M330 290 V170"/>
+    <path d="M330 170 L395 192 L330 214 Z"/>
+    <circle cx="600" cy="440" r="20"/><circle cx="600" cy="440" r="9"/>
+    <path d="M-30 488 Q20 468 70 488 T170 488 T270 488 T370 488 T470 488 T570 488 T670 488 T770 488 T870 488"/>
+    <path d="M-30 550 Q20 530 70 550 T170 550 T270 550 T370 550 T470 550 T570 550 T670 550 T770 550 T870 550"/>
+    <circle cx="680" cy="100" r="45"/>
+    <path d="M120 120 q15 -15 30 0 q15 -15 30 0 M200 170 q12 -12 24 0 q12 -12 24 0"/>
+    ${cloud(220, 260, 0.8)}`;
+}
+
 const PAGES = [
   { id: 'menorah', name: 'חנוכייה', svg: menorahPage() },
   { id: 'dreidel', name: 'סביבון', svg: dreidelPage() },
@@ -187,6 +297,12 @@ const PAGES = [
       ${star(620, 560, 34, 14)}`
   },
   { id: 'flower', name: 'פרח', svg: flowerPage() },
+  { id: 'bus', name: 'אוטובוס', svg: busPage() },
+  { id: 'truck', name: 'משאית', svg: truckPage() },
+  { id: 'train', name: 'רכבת', svg: trainPage() },
+  { id: 'airplane', name: 'מטוס', svg: airplanePage() },
+  { id: 'helicopter', name: 'מסוק', svg: helicopterPage() },
+  { id: 'boat', name: 'ספינה', svg: boatPage() },
   {
     id: 'car', name: 'מכונית',
     svg: `
