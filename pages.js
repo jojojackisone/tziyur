@@ -336,6 +336,81 @@ function turtlePage() {
     <circle cx="700" cy="530" r="22"/><circle cx="700" cy="530" r="8"/>`;
 }
 
+function giraffePage() {
+  const by = (x) => 380 + 70 * Math.sqrt(1 - ((x - 330) / 130) ** 2);
+  let legs = '';
+  [[235, 265], [285, 315], [358, 388], [408, 438]].forEach(([a, b]) => {
+    legs += `<path d="M${a} ${by(a).toFixed(1)} V560 H${b} V${by(b).toFixed(1)}"/><path d="M${a} 542 H${b}"/>`;
+  });
+  return `
+    <ellipse cx="330" cy="380" rx="130" ry="70"/>
+    <path d="M400 321 L497 137 M450 353 L526 153"/>
+    <ellipse cx="545" cy="120" rx="55" ry="35"/>
+    <circle cx="533" cy="110" r="7" class="f"/><circle cx="588" cy="118" r="3" class="f"/>
+    <path d="M565 135 Q580 142 592 132"/>
+    <path d="M528 87 L520 55 M550 85 L556 55"/><circle cx="519" cy="47" r="9"/><circle cx="557" cy="47" r="9"/>
+    <path d="M497 102 L465 92 L491 114"/>
+${legs}
+    <path d="M202 372 Q180 400 186 440"/><circle cx="186" cy="450" r="9" class="f"/>
+    <ellipse cx="280" cy="370" rx="22" ry="16"/><ellipse cx="340" cy="345" rx="20" ry="14"/>
+    <ellipse cx="392" cy="385" rx="22" ry="15"/><ellipse cx="300" cy="415" rx="18" ry="12"/><ellipse cx="358" cy="422" rx="16" ry="11"/>
+    <circle cx="446" cy="289" r="10"/><circle cx="468" cy="241" r="10"/><circle cx="489" cy="193" r="9"/>
+    <ellipse cx="90" cy="350" rx="70" ry="35"/>
+    <path d="M80 560 V384 M100 560 V384 M60 560 H120"/>
+    <path d="M520 560 L530 530 L540 560 M550 560 L560 520 L570 560 M660 560 L670 530 L680 560 M150 560 L160 530 L170 560"/>
+    <circle cx="700" cy="90" r="42"/>
+    ${cloud(300, 120, 0.9)}`;
+}
+
+function monkeyPage() {
+  return `
+    <circle cx="400" cy="210" r="95"/>
+    <path d="M308 185 A40 40 0 1 0 308 235"/><circle cx="286" cy="210" r="16"/>
+    <path d="M492 185 A40 40 0 1 1 492 235"/><circle cx="514" cy="210" r="16"/>
+    <path d="M400 292 C330 292 308 250 330 215 C342 190 368 186 400 205 C432 186 458 190 470 215 C492 250 470 292 400 292 Z"/>
+    <circle cx="370" cy="228" r="10" class="f"/><circle cx="430" cy="228" r="10" class="f"/>
+    <circle cx="392" cy="256" r="4" class="f"/><circle cx="408" cy="256" r="4" class="f"/>
+    <path d="M375 270 Q400 287 425 270"/>
+    <path d="M392 116 Q395 92 412 98"/>
+    <path d="M352 292 C280 340 290 520 340 525 H460 C510 520 520 340 448 292"/>
+    <ellipse cx="400" cy="420" rx="55" ry="70"/>
+    <path d="M300 425 C250 380 220 300 212 250 C205 222 240 215 248 240 C262 285 285 330 308 363"/>
+    <path d="M160 200 C165 160 200 140 235 145 C210 155 190 175 182 205 Z"/>
+    <path d="M492 363 C540 390 555 450 540 490 C530 505 510 500 512 485 C520 450 515 430 500 425"/>
+    <ellipse cx="360" cy="530" rx="35" ry="15"/><ellipse cx="440" cy="530" rx="35" ry="15"/>
+    <path d="M485 503 C560 520 600 560 640 540 C670 525 660 495 640 500"/>
+    <path d="M0 560 H800"/>
+    ${heart(680, 120, 45)}${star(110, 400, 35, 15)}
+    <circle cx="700" cy="330" r="38"/>`;
+}
+
+function dinoPage() {
+  const top = (x) => 380 - 95 * Math.sqrt(1 - ((x - 360) / 160) ** 2);
+  let plates = '';
+  [232, 277, 322, 367].forEach((x0) => {
+    const x1 = x0 + 40, y0 = top(x0), y1 = top(x1);
+    plates += `<path d="M${x0} ${y0.toFixed(1)} L${x0 + 20} ${(Math.min(y0, y1) - 42).toFixed(1)} L${x1} ${y1.toFixed(1)}"/>`;
+  });
+  return `
+    <ellipse cx="360" cy="380" rx="160" ry="95"/>
+    ${plates}
+    <path d="M440 298 C460 210 510 165 554 164 M500 334 C520 260 550 210 580 185"/>
+    <ellipse cx="610" cy="150" rx="60" ry="40"/>
+    <circle cx="622" cy="138" r="8" class="f"/><circle cx="660" cy="140" r="3" class="f"/>
+    <path d="M635 168 Q652 176 664 162"/>
+    <path d="M210 347 C150 360 90 420 40 470 C100 450 160 430 210 413"/>
+    <path d="M250 449 V540 H300 V468 M410 470 V540 H460 V454"/>
+    <path d="M255 540 Q262 528 270 540 M280 540 Q287 528 295 540 M415 540 Q422 528 430 540 M440 540 Q447 528 455 540"/>
+    <circle cx="330" cy="360" r="20"/><circle cx="400" cy="405" r="16"/><circle cx="290" cy="410" r="14"/>
+    <path d="M600 560 L690 420 H750 L840 560"/>
+    <circle cx="722" cy="390" r="18"/><circle cx="745" cy="345" r="24"/>
+    <ellipse cx="110" cy="520" rx="30" ry="40"/>
+    <path d="M83 510 L95 500 L105 515 L118 500 L137 510"/>
+    <path d="M-30 560 H830"/>
+    <circle cx="100" cy="90" r="42"/>
+    ${cloud(300, 110, 0.9)}`;
+}
+
 const PAGES = [
   { id: 'menorah', name: 'חנוכייה', svg: menorahPage() },
   { id: 'dreidel', name: 'סביבון', svg: dreidelPage() },
@@ -405,6 +480,9 @@ const PAGES = [
   { id: 'lion', name: 'אריה', svg: lionPage() },
   { id: 'rabbit', name: 'ארנב', svg: rabbitPage() },
   { id: 'turtle', name: 'צב', svg: turtlePage() },
+  { id: 'giraffe', name: 'ג׳ירפה', svg: giraffePage() },
+  { id: 'monkey', name: 'קוף', svg: monkeyPage() },
+  { id: 'dino', name: 'דינוזאור', svg: dinoPage() },
   { id: 'flower', name: 'פרח', svg: flowerPage() },
   { id: 'bus', name: 'אוטובוס', svg: busPage() },
   { id: 'truck', name: 'משאית', svg: truckPage() },
