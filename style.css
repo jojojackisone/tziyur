@@ -32,6 +32,7 @@ button:active { transform: scale(0.93); }
   text-shadow: 0 2px 0 rgba(0,0,0,0.2);
 }
 .big-btn .emo { font-size: min(14vh, 110px); text-shadow: none; }
+.version { position: absolute; bottom: 10px; left: 16px; font-size: 16px; color: #8d6e63; opacity: .7; }
 .b1 { background: linear-gradient(160deg, #ff8a65, #e53935); }
 .b2 { background: linear-gradient(160deg, #9ccc65, #43a047); }
 .b3 { background: linear-gradient(160deg, #64b5f6, #3949ab); }

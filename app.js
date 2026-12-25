@@ -482,6 +482,23 @@ window.onAndroidBack = function () {
 
 renderPages();
 buildPalette();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+const APP_VERSION = 8;
+$('#version').textContent = 'גרסה ' + APP_VERSION;
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let pendingReload = false;
+  const reloadIfIdle = () => {
+    const cur = $('.screen.active').id;
+    if (cur !== 'editor' && !dialogResolve) location.reload();
+    else pendingReload = true; // never reload in the middle of a drawing
+  };
+  // A new version took over: show it right away instead of on the next launch.
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) reloadIfIdle(); });
+  document.addEventListener('click', (e) => { if (pendingReload && e.target.closest('[data-go="home"], [data-act="home"]')) setTimeout(reloadIfIdle, 600); });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+    // Check for a new version each time the app comes back to the front.
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
+  });
+}
 // Ask the browser to keep saved drawings even when storage runs low.
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
