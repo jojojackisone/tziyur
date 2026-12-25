@@ -232,6 +232,110 @@ function boatPage() {
     ${cloud(220, 260, 0.8)}`;
 }
 
+function dogPage() {
+  return `
+    <circle cx="400" cy="220" r="100"/>
+    <path d="M306 186 C250 170 230 260 260 320 C290 340 310 300 313 270"/>
+    <path d="M494 186 C550 170 570 260 540 320 C510 340 490 300 487 270"/>
+    <circle cx="365" cy="200" r="13" class="f"/><circle cx="435" cy="200" r="13" class="f"/>
+    <ellipse cx="400" cy="265" rx="45" ry="32"/>
+    <ellipse cx="400" cy="250" rx="16" ry="11" class="f"/>
+    <path d="M400 261 V280 M400 280 Q385 292 372 282 M400 280 Q415 292 428 282"/>
+    <path d="M350 307 C280 380 290 540 330 545 H470 C510 540 520 380 450 307"/>
+    <ellipse cx="400" cy="440" rx="45" ry="60"/>
+    <ellipse cx="358" cy="547" rx="40" ry="18"/><ellipse cx="442" cy="547" rx="40" ry="18"/>
+    <path d="M497 505 C580 500 610 420 585 385 C575 372 560 382 566 395 C585 430 560 470 501 466"/>
+    <circle cx="150" cy="510" r="45"/><path d="M105 510 Q150 480 195 510"/>
+    <path d="M615 520 H705"/><path d="M615 542 H705"/>
+    <circle cx="607" cy="519" r="14"/><circle cx="607" cy="543" r="14"/><circle cx="713" cy="519" r="14"/><circle cx="713" cy="543" r="14"/>
+    <path d="M0 565 H800"/>
+    ${heart(120, 120, 45)}${star(690, 110, 45, 20)}`;
+}
+
+function elephantPage() {
+  return `
+    <circle cx="560" cy="260" r="95"/>
+    <path d="M471 228 C340 185 175 215 172 340 C170 400 185 430 200 440 V540 H260 V460 H420 V540 H480 V420 C485 380 487 350 487 321"/>
+    <path d="M522 195 C470 205 455 330 522 342 C550 320 550 220 522 195 Z"/>
+    <circle cx="592" cy="232" r="10" class="f"/>
+    <path d="M607 342 C605 420 640 480 695 470 C715 466 712 440 692 442 C665 445 655 400 642 307"/>
+    <path d="M174 320 Q138 345 148 390"/>
+    <path d="M205 540 Q215 527 225 540 M235 540 Q245 527 255 540 M425 540 Q435 527 445 540 M455 540 Q465 527 475 540"/>
+    <path d="M0 540 H800"/>
+    <circle cx="100" cy="95" r="45"/>
+    ${cloud(300, 110, 1)}
+    <path d="M760 540 V470"/><circle cx="760" cy="450" r="20"/><circle cx="760" cy="450" r="8" class="f"/>
+    ${heart(700, 120, 40)}`;
+}
+
+function lionPage() {
+  const cx = 400, cy = 270, R = 165, n = 14;
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * 2 * Math.PI;
+    const x = (cx + R * Math.cos(a)).toFixed(1), y = (cy + R * Math.sin(a)).toFixed(1);
+    d += i === 0 ? `M${x} ${y}` : ` A40 40 0 0 1 ${x} ${y}`;
+  }
+  return `
+    <path d="${d} Z"/>
+    <circle cx="400" cy="270" r="110"/>
+    <path d="M337 180 A28 28 0 1 1 381 162"/>
+    <path d="M419 162 A28 28 0 1 1 463 180"/>
+    <circle cx="360" cy="250" r="14" class="f"/><circle cx="440" cy="250" r="14" class="f"/>
+    <path d="M375 292 H425 L400 318 Z"/>
+    <path d="M400 318 V335 M400 335 Q380 352 362 338 M400 335 Q420 352 438 338"/>
+    <circle cx="340" cy="315" r="4" class="f"/><circle cx="328" cy="300" r="4" class="f"/><circle cx="460" cy="315" r="4" class="f"/><circle cx="472" cy="300" r="4" class="f"/>
+    <path d="M0 560 H800"/>
+    <path d="M90 560 L100 525 L110 560 M120 560 L130 515 L140 560 M660 560 L670 525 L680 560 M690 560 L700 515 L710 560"/>
+    <circle cx="690" cy="90" r="45"/>
+    <path d="M690 25 V10 M690 155 V170 M625 90 H610 M755 90 H770"/>
+    ${star(110, 120, 40, 17)}`;
+}
+
+function rabbitPage() {
+  return `
+    <circle cx="400" cy="260" r="90"/>
+    <path d="M342 191 C300 80 310 20 340 20 C370 20 380 100 369 175"/>
+    <path d="M431 175 C420 100 430 20 460 20 C490 20 500 80 458 191"/>
+    <path d="M345 150 C325 90 328 50 342 48 C358 50 360 100 357 150 Z"/>
+    <path d="M443 150 C440 100 442 50 458 48 C472 50 475 90 455 150 Z"/>
+    <circle cx="370" cy="245" r="12" class="f"/><circle cx="430" cy="245" r="12" class="f"/>
+    <ellipse cx="400" cy="280" rx="12" ry="8" class="f"/>
+    <path d="M400 288 V300 M400 300 Q388 312 378 302 M400 300 Q412 312 422 302"/>
+    <circle cx="350" cy="288" r="14"/><circle cx="450" cy="288" r="14"/>
+    <path d="M355 338 C280 380 290 540 340 545 H460 C510 540 520 380 445 338"/>
+    <ellipse cx="400" cy="450" rx="50" ry="65"/>
+    <ellipse cx="352" cy="548" rx="45" ry="18"/><ellipse cx="448" cy="548" rx="45" ry="18"/>
+    <circle cx="520" cy="470" r="24"/>
+    <path d="M120 380 Q150 365 180 380 L150 530 Z"/>
+    <path d="M140 372 L125 320 M150 368 L150 315 M160 372 L175 320"/>
+    <path d="M132 420 H150 M150 465 H164"/>
+    <path d="M0 565 H800"/>
+    ${heart(680, 130, 45)}
+    <circle cx="660" cy="470" r="30"/><circle cx="660" cy="470" r="10" class="f"/>
+    <path d="M660 500 V565"/>`;
+}
+
+function turtlePage() {
+  return `
+    <path d="M220 400 C220 230 580 230 580 400 Z"/>
+    <path d="M300 400 C300 330 500 330 500 400"/>
+    <path d="M331 361 L276 304 M400 347 L400 272 M469 361 L524 304"/>
+    <path d="M210 400 H590 Q600 400 600 410 V420 H200 V410 Q200 400 210 400 Z"/>
+    <circle cx="640" cy="345" r="45"/>
+    <path d="M558 335 L598 328 M579 385 L601 367"/>
+    <circle cx="655" cy="333" r="8" class="f"/>
+    <path d="M640 365 Q655 376 670 362"/>
+    <rect x="250" y="420" width="45" height="45" rx="10"/>
+    <rect x="505" y="420" width="45" height="45" rx="10"/>
+    <path d="M200 412 L165 425 L200 420"/>
+    <path d="M0 465 H800"/>
+    <circle cx="100" cy="100" r="45"/>
+    ${cloud(560, 120, 1)}
+    <circle cx="100" cy="530" r="22"/><circle cx="100" cy="530" r="8"/>
+    <circle cx="700" cy="530" r="22"/><circle cx="700" cy="530" r="8"/>`;
+}
+
 const PAGES = [
   { id: 'menorah', name: 'חנוכייה', svg: menorahPage() },
   { id: 'dreidel', name: 'סביבון', svg: dreidelPage() },
@@ -296,6 +400,11 @@ const PAGES = [
       <path d="M200 600 C210 560 260 560 280 600"/>
       ${star(620, 560, 34, 14)}`
   },
+  { id: 'dog', name: 'כלב', svg: dogPage() },
+  { id: 'elephant', name: 'פיל', svg: elephantPage() },
+  { id: 'lion', name: 'אריה', svg: lionPage() },
+  { id: 'rabbit', name: 'ארנב', svg: rabbitPage() },
+  { id: 'turtle', name: 'צב', svg: turtlePage() },
   { id: 'flower', name: 'פרח', svg: flowerPage() },
   { id: 'bus', name: 'אוטובוס', svg: busPage() },
   { id: 'truck', name: 'משאית', svg: truckPage() },
